@@ -97,6 +97,24 @@ rule here would put the DNS of every selected namespace through the proxy (enabl
           protocol: UDP
         - port: "53"
           protocol: TCP
+{{- if .Values.allowEgressToDNS.nodeLocal }}
+{{ include "network-policies-app.nodeLocalDNSEgress" . }}
+{{- end }}
+{{- end -}}
+
+{{/*
+DNS egress to a resolver on the node itself, such as AKS LocalDNS on 169.254.10.10 and 169.254.10.11. Cilium gives
+those addresses the host identity, so a CIDR rule does not match them.
+*/}}
+{{- define "network-policies-app.nodeLocalDNSEgress" -}}
+- toEntities:
+    - host
+  toPorts:
+    - ports:
+        - port: "53"
+          protocol: UDP
+        - port: "53"
+          protocol: TCP
 {{- end -}}
 
 {{/*

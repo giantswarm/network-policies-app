@@ -34,6 +34,7 @@ allowEgressToDNS:
   namespaces:
   - kube-system
   - giantswarm
+  nodeLocal: false
 
 allowEgressToProxy:
   enabled: false

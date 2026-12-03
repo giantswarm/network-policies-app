@@ -33,6 +33,14 @@ spec:
             dns:
               - matchPattern: "*"
     {{- end }}
+    {{- if $.Values.allowEgressToDNS.nodeLocal }}
+    {{- include "network-policies-app.nodeLocalDNSEgress" $ | nindent 4 }}
+    {{- if $.Values.allowEgressToProxy.enabled }}
+          rules:
+            dns:
+              - matchPattern: "*"
+    {{- end }}
+    {{- end }}
 ---
 {{- end }}
 {{- end }}

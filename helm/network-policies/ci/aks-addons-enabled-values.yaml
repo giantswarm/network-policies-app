@@ -1,3 +1,6 @@
+allowEgressToDNS:
+  enabled: true
+  nodeLocal: true
 allowEgressToUpstreamDNS:
   enabled: true
   cidrs:

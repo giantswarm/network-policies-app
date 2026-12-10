@@ -3,7 +3,7 @@ module e2e
 go 1.27.3
 
 require (
-	github.com/fluxcd/helm-controller/api v1.7.2
+	github.com/fluxcd/helm-controller/api v1.7.3
 	github.com/giantswarm/apptest-framework/v5 v5.4.6
 	github.com/giantswarm/clustertest/v5 v5.6.8
 	github.com/onsi/ginkgo/v2 v2.36.0
